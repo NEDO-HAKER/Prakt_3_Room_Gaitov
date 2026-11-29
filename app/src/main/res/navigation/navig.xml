@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/navig"
+    app:startDestination="@id/log_frag">
+
+    <fragment
+        android:id="@+id/log_frag"
+        android:name="com.example.prakt_3_room_gaitov.Log"
+        tools:layout="@layout/log">
+        <action
+            android:id="@+id/to2"
+            app:destination="@id/screen_frag"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/screen_frag"
+        android:name="com.example.prakt_3_room_gaitov.Screen"
+        tools:layout="@layout/screen">
+        <action
+            android:id="@+id/to3"
+            app:destination="@id/sql_frag"/>
+        <action
+            android:id="@+id/to1"
+            app:destination="@id/log_frag"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/sql_frag"
+        android:name="com.example.prakt_3_room_gaitov.Sql"
+        tools:layout="@layout/sql">
+        <action
+            android:id="@+id/to2"
+            app:destination="@id/screen_frag"/>
+    </fragment>
+
+</navigation>

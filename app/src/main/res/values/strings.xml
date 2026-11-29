@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">Yello_new</string>
+    <string name="stat">Добавить статистику</string>
+    <string name="hi">remember me?</string>
+    <string name="oshibok">Количество ошибок</string>
+    <string name="ochkov">Количество очков</string>
+    <string name="add">Добавить</string>
+    <string name="signin">Войти</string>
+    <string name="stat2">Вся статистика</string>
+    <string name="passvord">Пароль</string>
+    <string name="title_activity_menu">меню_</string>
+    <string name="title_home">Главная</string>
+    <string name="title_dashboard">Панель управления</string>
+    <string name="title_notifications">Уведомления</string>
+    <string name="reg">Зарегистрируйтесь</string>
+    <string name="no_acc">Еще нет аккаунта?</string>
+    <string name="h1">**********@mail.com</string>
+    <string name="h2">*********</string>
+    <string name="nick">Имя</string>
+    <string name="back">Назад</string>
+    <string name="stat23">Статистика игр</string>
+    <string name="empty">Пусто</string>
+    <string name="nodata">Нет данных</string>
+    <string name="arrow">&lt;</string>
+</resources>
