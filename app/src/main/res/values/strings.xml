@@ -22,4 +22,14 @@
     <string name="empty">Пусто</string>
     <string name="nodata">Нет данных</string>
     <string name="arrow">&lt;</string>
+    <string name="crime_suspect_text">Выбрать контакт</string>
+    <string name="crime_report_text">Отправить отчет</string>
+    <string name="call_suspect_text">Позвонить контакту</string>
+    <string name="crime_report">%1$s! Отчет: %2$s. %3$s, и %4$s</string>
+    <string name="crime_report_solved">Результат успешный</string>
+    <string name="crime_report_unsolved">Результат неуспешный</string>
+    <string name="crime_report_no_suspect">контакт не найден</string>
+    <string name="crime_report_suspect">контакт: %s</string>
+    <string name="crime_report_subject">Prakt_3: Отчет о статистике</string>
+    <string name="send_report">Отправить отчет с помощью</string>
 </resources>

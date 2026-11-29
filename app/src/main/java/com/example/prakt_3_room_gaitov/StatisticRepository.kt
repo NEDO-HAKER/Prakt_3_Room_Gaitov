@@ -3,23 +3,6 @@ package com.example.prakt_3_room_gaitov
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-data class Statistic(
-    val resultId: Long,
-    val difficultId: Long,
-    val mistakes: Long,
-    val points: Long,
-    val nick: String
-) {
-    fun toStatisticDbEntity(): StatisticDbEntity = StatisticDbEntity(
-        id = 0,
-        resultId = resultId,
-        difficultId = difficultId,
-        mistakes = mistakes,
-        points = points,
-        nick = nick
-    )
-}
-
 class StatisticRepository(private val statisticDao: StatisticDao) {
 
     suspend fun insertNewStatisticData(statisticDbEntity: StatisticDbEntity) {
@@ -37,6 +20,12 @@ class StatisticRepository(private val statisticDao: StatisticDao) {
     suspend fun removeStatisticDataById(id: Long) {
         withContext(Dispatchers.IO) {
             statisticDao.deleteStatisticDataById(id)
+        }
+    }
+
+    suspend fun updateStatistic(statistic: StatisticDbEntity) {
+        withContext(Dispatchers.IO) {
+            statisticDao.updateStatisticData(statistic)
         }
     }
 }

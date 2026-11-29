@@ -28,14 +28,36 @@ data class StatisticDbEntity(
     @ColumnInfo(name = "difficult_id") val difficultId: Long,
     val mistakes: Long,
     val points: Long,
-    @ColumnInfo(name = "nick") val nick: String
+    @ColumnInfo(name = "nick") val nick: String,
+    val suspect: String = ""
 )
 
 data class StatisticInfoTuple(
     val id: Long,
+    @ColumnInfo(name = "result_id") val resultId: Long,
+    @ColumnInfo(name = "difficult_id") val difficultId: Long,
     @ColumnInfo(name = "result_name") val result: String,
     @ColumnInfo(name = "difficulty_name") val difficult: String,
     val mistakes: Long,
     val points: Long,
-    @ColumnInfo(name = "nick") val nick: String
+    @ColumnInfo(name = "nick") val nick: String,
+    val suspect: String
 )
+
+data class Statistic(
+    val resultId: Long,
+    val difficultId: Long,
+    val mistakes: Long,
+    val points: Long,
+    val nick: String,
+    val suspect: String = ""
+) {
+    fun toStatisticDbEntity(): StatisticDbEntity = StatisticDbEntity(
+        resultId = resultId,
+        difficultId = difficultId,
+        mistakes = mistakes,
+        points = points,
+        nick = nick,
+        suspect = suspect
+    )
+}

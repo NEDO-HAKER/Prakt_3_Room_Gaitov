@@ -74,6 +74,30 @@
             android:text="@string/nodata"
             android:textSize="18sp"
             android:textColor="@android:color/darker_gray" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btn_choose_suspect"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/butt"
+            android:textColor="@color/black"
+            android:text="@string/crime_suspect_text" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btn_send_report"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/butt"
+            android:textColor="@color/black"
+            android:text="@string/crime_report_text" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btn_call_suspect"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/butt"
+            android:textColor="@color/black"
+            android:text="@string/call_suspect_text" />
     </LinearLayout>
 
     <androidx.appcompat.widget.AppCompatButton

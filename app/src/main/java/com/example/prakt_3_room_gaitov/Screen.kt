@@ -90,12 +90,12 @@ class Screen : Fragment() {
                 return@setOnClickListener
             }
 
-            val newStatistic = Statistic(
+            val newStatistic = StatisticDbEntity(
                 resultId = selectedResultId,
                 difficultId = selectedDifficultyId,
                 mistakes = mistakes.toLong(),
                 points = points.toLong(),
-                nick = nick  // Добавляем имя
+                nick = nick
             )
 
             viewModel.insertNewStatisticDataInDatabase(newStatistic)

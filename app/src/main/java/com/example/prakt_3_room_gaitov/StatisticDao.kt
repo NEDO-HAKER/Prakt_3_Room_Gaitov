@@ -1,17 +1,37 @@
 package com.example.prakt_3_room_gaitov
 
-import androidx.room.*
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.Query
+import androidx.room.Update
 
 @Dao
 interface StatisticDao {
-    @Insert(entity = StatisticDbEntity::class)
-    suspend fun insertNewStatisticData(statistic: StatisticDbEntity)
 
-    @Query("SELECT statistic.id, result_name, difficulty_name, mistakes, points, statistic.nick FROM statistic " +
-            "INNER JOIN results ON statistic.result_id = results.id " +
-            "INNER JOIN difficulty_levels ON statistic.difficult_id = difficulty_levels.id")
+    @Query(
+        """
+        SELECT s.id AS id,
+               s.result_id AS result_id,
+               s.difficult_id AS difficult_id,
+               r.result_name AS result_name,
+               d.difficulty_name AS difficulty_name,
+               s.mistakes AS mistakes,
+               s.points AS points,
+               s.nick AS nick,
+               s.suspect AS suspect
+        FROM statistic s
+        JOIN results r ON s.result_id = r.id
+        JOIN difficulty_levels d ON s.difficult_id = d.id
+        """
+    )
     suspend fun getAllStatisticData(): List<StatisticInfoTuple>
 
-    @Query("DELETE FROM statistic WHERE id = :statisticId")
-    suspend fun deleteStatisticDataById(statisticId: Long)
+    @Insert
+    suspend fun insertNewStatisticData(statisticDbEntity: StatisticDbEntity)
+
+    @Query("DELETE FROM statistic WHERE id = :id")
+    suspend fun deleteStatisticDataById(id: Long)
+
+    @Update
+    suspend fun updateStatisticData(statistic: StatisticDbEntity)
 }

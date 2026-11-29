@@ -27,4 +27,10 @@ class SqlViewModel(application: Application) : AndroidViewModel(application) {
             repository.insertNewStatisticData(statistic.toStatisticDbEntity())
         }
     }
+
+    fun updateStatistic(statistic: StatisticDbEntity) {
+        viewModelScope.launch {
+            repository.updateStatistic(statistic)
+        }
+    }
 }
