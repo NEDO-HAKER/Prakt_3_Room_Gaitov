@@ -29,19 +29,19 @@ data class StatisticDbEntity(
     val mistakes: Long,
     val points: Long,
     @ColumnInfo(name = "nick") val nick: String,
-    val suspect: String = ""
+    val suspect: String = ""  // <-- ДОБАВЛЕНО
 )
 
 data class StatisticInfoTuple(
     val id: Long,
-    @ColumnInfo(name = "result_id") val resultId: Long,
-    @ColumnInfo(name = "difficult_id") val difficultId: Long,
+    @ColumnInfo(name = "result_id") val resultId: Long,        // <-- ДОБАВЛЕНО
+    @ColumnInfo(name = "difficult_id") val difficultId: Long,  // <-- ДОБАВЛЕНО
     @ColumnInfo(name = "result_name") val result: String,
     @ColumnInfo(name = "difficulty_name") val difficult: String,
     val mistakes: Long,
     val points: Long,
     @ColumnInfo(name = "nick") val nick: String,
-    val suspect: String
+    val suspect: String  // <-- ДОБАВЛЕНО
 )
 
 data class Statistic(

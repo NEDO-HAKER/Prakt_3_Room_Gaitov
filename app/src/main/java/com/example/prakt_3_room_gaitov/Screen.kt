@@ -90,7 +90,7 @@ class Screen : Fragment() {
                 return@setOnClickListener
             }
 
-            val newStatistic = StatisticDbEntity(
+            val newStatistic = Statistic(
                 resultId = selectedResultId,
                 difficultId = selectedDifficultyId,
                 mistakes = mistakes.toLong(),

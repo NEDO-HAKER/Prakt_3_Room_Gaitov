@@ -8,7 +8,7 @@ import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
-    version = 2,
+    version = 2,  // <-- ИЗМЕНЕНО с 1 на 2
     entities = [DifficultyLevelsDbEntity::class, ResultsDbEntity::class, StatisticDbEntity::class]
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -18,6 +18,7 @@ abstract class AppDatabase : RoomDatabase() {
         @Volatile
         private var INSTANCE: AppDatabase? = null
 
+        // <-- ДОБАВЛЕНА МИГРАЦИЯ
         val migration_1_2 = object : Migration(1, 2) {
             override fun migrate(database: SupportSQLiteDatabase) {
                 database.execSQL("ALTER TABLE statistic ADD COLUMN suspect TEXT NOT NULL DEFAULT ''")
@@ -31,7 +32,7 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "database.db"
                 )
-                    .addMigrations(migration_1_2)
+                    .addMigrations(migration_1_2)  // <-- ДОБАВЛЕНО
                     .addCallback(object : RoomDatabase.Callback() {
                         override fun onCreate(db: SupportSQLiteDatabase) {
                             super.onCreate(db)
